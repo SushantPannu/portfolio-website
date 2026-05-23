@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Sushant Singh Pannu | Advanced Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --primary:#ffffff;
+    --secondary:#f8fafc;
+    --third:#eef2f7;
+    --card:#ffffff;
+    --text:#111827;
+    --light:#6b7280;
+    --border:#e5e7eb;
+    --shadow:0 10px 40px rgba(0,0,0,0.07);
+    --radius:24px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter', sans-serif;
+    background:linear-gradient(to bottom,#ffffff,#f8fafc,#eef2f7);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#f1f5f9;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#cbd5e1;
+    border-radius:20px;
+}
+
+/* NAVBAR */
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    background:rgba(255,255,255,0.7);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(255,255,255,0.5);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    transition:0.4s;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:800;
+    letter-spacing:-1px;
+}
+
+.logo span{
+    color:#9ca3af;
+}
+
+nav{
+    display:flex;
+    gap:35px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#374151;
+    font-weight:500;
+    position:relative;
+    transition:0.3s;
+}
+
+nav a::after{
+    content:'';
+    position:absolute;
+    width:0%;
+    height:2px;
+    left:0;
+    bottom:-6px;
+    background:#111827;
+    transition:0.3s;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:140px 8% 100px;
+    position:relative;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:radial-gradient(circle,#dbeafe,transparent);
+    top:-150px;
+    right:-150px;
+    border-radius:50%;
+    animation:float 6s infinite ease-in-out;
+}
+
+.hero::after{
+    content:'';
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:radial-gradient(circle,#f1f5f9,transparent);
+    bottom:-100px;
+    left:-100px;
+    border-radius:50%;
+    animation:float 7s infinite ease-in-out;
+}
+
+.hero-content{
+    max-width:850px;
+    z-index:2;
+    animation:fadeUp 1s ease;
+}
+
+.hero h3{
+    font-size:22px;
+    color:#6b7280;
+    margin-bottom:15px;
+}
+
+.hero h1{
+    font-size:78px;
+    line-height:1;
+    margin-bottom:25px;
+    font-weight:800;
+    letter-spacing:-3px;
+}
+
+.hero p{
+    font-size:20px;
+    line-height:1.9;
+    color:#4b5563;
+    margin-bottom:40px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:16px 34px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.4s;
+}
+
+.btn-dark{
+    background:#111827;
+    color:white;
+    box-shadow:var(--shadow);
+}
+
+.btn-dark:hover{
+    transform:translateY(-5px);
+    background:#1f2937;
+}
+
+.btn-light{
+    background:white;
+    color:#111827;
+    border:1px solid var(--border);
+}
+
+.btn-light:hover{
+    transform:translateY(-5px);
+}
+
+/* SECTIONS */
+
+section{
+    padding:120px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:48px;
+    margin-bottom:80px;
+    font-weight:800;
+    letter-spacing:-2px;
+}
+
+/* CARDS */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:35px;
+}
+
+.card{
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.5);
+    border-radius:var(--radius);
+    padding:35px;
+    box-shadow:var(--shadow);
+    transition:0.5s;
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    top:-100%;
+    left:-100%;
+    width:200%;
+    height:200%;
+    background:linear-gradient(
+        45deg,
+        transparent,
+        rgba(255,255,255,0.5),
+        transparent
+    );
+    transition:0.8s;
+    transform:rotate(25deg);
+}
+
+.card:hover::before{
+    top:100%;
+    left:100%;
+}
+
+.card:hover{
+    transform:translateY(-12px) scale(1.02);
+}
+
+.card h3{
+    margin-bottom:18px;
+    font-size:24px;
+}
+
+.card p{
+    color:#6b7280;
+    line-height:1.8;
+}
+
+/* ABOUT */
+
+.about-box{
+    background:white;
+    padding:50px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    line-height:2;
+    font-size:18px;
+}
+
+/* CONTACT */
+
+.contact-box{
+    background:white;
+    padding:60px;
+    border-radius:var(--radius);
+    text-align:center;
+    box-shadow:var(--shadow);
+}
+
+.contact-box p{
+    margin:18px 0;
+    font-size:18px;
+    color:#4b5563;
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(15,23,42,0.6);
+    backdrop-filter:blur(8px);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    padding:20px;
+}
+
+.modal-content{
+    background:white;
+    max-width:700px;
+    width:100%;
+    border-radius:30px;
+    padding:45px;
+    animation:fadeUp 0.4s ease;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    right:25px;
+    top:20px;
+    font-size:28px;
+    cursor:pointer;
+    color:#6b7280;
+}
+
+.modal-content h2{
+    margin-bottom:20px;
+}
+
+.modal-content p{
+    line-height:1.9;
+    color:#4b5563;
+}
+
+/* FOOTER */
+
+footer{
+    padding:30px;
+    text-align:center;
+    background:#111827;
+    color:white;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(30px);
+    }
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* REVEAL EFFECT */
+
+.reveal{
+    opacity:0;
+    transform:translateY(60px);
+    transition:1s;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .hero h1{
+        font-size:52px;
+    }
+
+    header{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    nav{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .section-title{
+        font-size:38px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+
+    <div class="logo">
+        Sushant<span>.</span>
+    </div>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h3>Software Developer • Frontend Engineer</h3>
+
+        <h1>
+            Sushant Singh Pannu
+        </h1>
+
+        <p>
+            Computer Science student passionate about modern web development,
+            software engineering, scalable systems, and AI-assisted technologies.
+            Experienced in frontend development, debugging, responsive design,
+            and collaborative software projects.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#projects" class="btn btn-dark">
+                View Projects
+            </a>
+
+            <a href="#contact" class="btn btn-light">
+                Contact Me
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about" class="reveal">
+
+    <h2 class="section-title">
+        About Me
+    </h2>
+
+    <div class="about-box">
+
+        I am a Computer Science student at Algoma University with strong
+        experience in software development, frontend engineering,
+        responsive web design, debugging, and clean UI development.
+
+        <br><br>
+
+        I enjoy building modern digital experiences using technologies like
+        HTML, CSS, JavaScript, Python, Java, and SQL while continuously
+        improving my knowledge in software architecture, scalable systems,
+        AI-assisted development, and cloud technologies.
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills" class="reveal">
+
+    <h2 class="section-title">
+        Technical Skills
+    </h2>
+
+    <div class="grid">
+
+        <div class="card"
+             onclick="openModal(
+             'Python',
+             'Experienced in Python programming including problem solving, scripting, data structures, algorithms, debugging, and software development fundamentals.')">
+
+            <h3>Python</h3>
+            <p>Programming & Problem Solving</p>
+
+        </div>
+
+        <div class="card"
+             onclick="openModal(
+             'Java',
+             'Strong understanding of Object-Oriented Programming concepts, Java application development, and software engineering principles.')">
+
+            <h3>Java</h3>
+            <p>Object-Oriented Development</p>
+
+        </div>
+
+        <div class="card"
+             onclick="openModal(
+             'Frontend Development',
+             'Experienced in responsive web design, HTML, CSS, JavaScript, UI development, and modern user experience principles.')">
+
+            <h3>Frontend Development</h3>
+            <p>HTML • CSS • JavaScript</p>
+
+        </div>
+
+        <div class="card"
+             onclick="openModal(
+             'Software Engineering',
+             'Knowledge of SDLC, debugging, software testing, APIs, code optimization, maintainable code practices, and system design fundamentals.')">
+
+            <h3>Software Engineering</h3>
+            <p>Architecture & Development</p>
+
+        </div>
+
+        <div class="card"
+             onclick="openModal(
+             'Database Systems',
+             'Experience working with SQL databases, data organization, queries, and backend data management fundamentals.')">
+
+            <h3>Database Systems</h3>
+            <p>SQL & Data Management</p>
+
+        </div>
+
+        <div class="card"
+             onclick="openModal(
+             'Version Control',
+             'Experienced with Git, GitHub, collaborative workflows, and code management practices.')">
+
+            <h3>Git & GitHub</h3>
+            <p>Version Control Systems</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects" class="reveal">
+
+    <h2 class="section-title">
+        Experience & Projects
+    </h2>
+
+    <div class="grid">
+
+        <div class="card"
+             onclick="openModal(
+             'Web Development Intern – Dune Blanc',
+             'Worked on responsive website components using HTML, CSS, and JavaScript. Improved frontend functionality, optimized performance, reviewed code for readability, and collaborated in remote development environments.')">
+
+            <h3>Dune Blanc</h3>
+            <p>Web Development Internship</p>
+
+        </div>
+
+        <div class="card"
+             onclick="openModal(
+             'AN Fitness App',
+             'Designed responsive UI components and improved usability for a fitness application through frontend testing, optimization, debugging, and collaborative development workflows.')">
+
+            <h3>AN Fitness App</h3>
+            <p>UI Developer Project</p>
+
+        </div>
+
+        <div class="card"
+             onclick="openModal(
+             'Software Engineering Skills',
+             'Experienced with algorithms, data structures, OOP, REST APIs, debugging, maintainable code practices, software testing, and collaborative software development.')">
+
+            <h3>Software Engineering</h3>
+            <p>Technical Knowledge & Practice</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="reveal">
+
+    <h2 class="section-title">
+        Contact
+    </h2>
+
+    <div class="contact-box">
+
+        <p><strong>Email:</strong> pannusushant@gmail.com</p>
+
+        <p><strong>Phone:</strong> 647-831-2790</p>
+
+        <p>
+            <strong>LinkedIn:</strong>
+            linkedin.com/in/sushant-pannu-82b6a63ba
+        </p>
+
+        <p>
+            Open to internships and software development opportunities.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal()">
+            &times;
+        </span>
+
+        <h2 id="modal-title"></h2>
+
+        <p id="modal-text"></p>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 Sushant Singh Pannu • Advanced Portfolio Website
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* MODAL */
+
+function openModal(title, text){
+
+    document.getElementById('modal-title').innerText = title;
+
+    document.getElementById('modal-text').innerText = text;
+
+    document.getElementById('modal').style.display = 'flex';
+}
+
+function closeModal(){
+
+    document.getElementById('modal').style.display = 'none';
+}
+
+/* CLOSE ON OUTSIDE CLICK */
+
+window.onclick = function(e){
+
+    const modal = document.getElementById('modal');
+
+    if(e.target == modal){
+
+        modal.style.display = 'none';
+    }
+}
+
+/* REVEAL ANIMATION */
+
+function revealSections(){
+
+    const reveals = document.querySelectorAll('.reveal');
+
+    reveals.forEach((element)=>{
+
+        const windowHeight = window.innerHeight;
+
+        const revealTop = element.getBoundingClientRect().top;
+
+        const revealPoint = 100;
+
+        if(revealTop < windowHeight - revealPoint){
+
+            element.classList.add('active');
+        }
+    });
+}
+
+window.addEventListener('scroll', revealSections);
+
+revealSections();
+
+</script>
+
+</body>
+</html>
